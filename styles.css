@@ -1,0 +1,128 @@
+:root {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1f2937;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --accent: #10b981;
+  --accent-dark: #059669;
+  --danger: #ef4444;
+  --warn: #f59e0b;
+  --border: rgba(255, 255, 255, 0.09);
+}
+[data-theme="light"] {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --surface-2: #e5e7eb;
+  --text: #111827;
+  --muted: #4b5563;
+  --border: rgba(0, 0, 0, 0.1);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo-dot {
+  width: 14px; height: 14px; border-radius: 4px;
+  background: linear-gradient(135deg, var(--accent), #34d399);
+}
+.brand-title { font-weight: 700; font-size: 1.05rem; }
+.brand-sub { font-size: 0.78rem; color: var(--muted); }
+.nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+button {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.tab-btn.active, .btn-primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: #052e16;
+  font-weight: 600;
+}
+.btn-danger {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+.container { max-width: 1160px; margin: 0 auto; padding: 24px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+.stat-val { font-size: 1.8rem; font-weight: 700; margin-top: 6px; }
+.danger-text { color: var(--danger); }
+.kpi-big { font-size: 2.3rem; font-weight: 800; color: var(--accent); margin: 6px 0; }
+.muted { color: var(--muted); font-size: 0.88rem; }
+label { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 12px; margin-bottom: 5px; }
+input[type="text"], input[type="email"], input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.input-row, .btn-row { display: flex; gap: 10px; align-items: center; }
+.sample-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+.pill { padding: 4px 9px; font-size: 0.78rem; border-radius: 999px; }
+.feedback {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+}
+.feedback.error { border-left-color: var(--danger); }
+.progress-track {
+  height: 8px; background: var(--surface-2); border-radius: 999px;
+  overflow: hidden; margin-top: 10px;
+}
+.progress-fill { height: 100%; background: var(--accent); }
+.rewards-list { display: grid; gap: 8px; margin-top: 10px; }
+.reward-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 12px; border-radius: 10px; background: var(--surface-2);
+}
+.table-wrap { overflow-x: auto; margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+}
+.badge.active { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+.badge.redeemed { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+.badge.revoked { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+.hidden { display: none; }
+.code-dump {
+  background: var(--surface-2);
+  padding: 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  max-height: 460px;
+  font-size: 0.8rem;
+}
+.chart-box { display: flex; align-items: center; justify-content: center; min-height: 180px; }

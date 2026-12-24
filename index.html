@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoxRewards — Customer Loyalty Rewards System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <div class="brand-title">BoxRewards</div>
+        <div class="brand-sub">Factory Box Loyalty & Anti-Fraud Platform</div>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button id="tab-customer" class="tab-btn active">Customer Portal</button>
+      <button id="tab-owner" class="tab-btn">Owner Console</button>
+      <button id="tab-db" class="tab-btn">Database & Specs</button>
+      <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Theme">Theme</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- CUSTOMER PORTAL -->
+    <section id="view-customer" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Redeem Box Code</h2>
+          <p class="muted">Enter the one-time code printed inside your product box to earn loyalty points.</p>
+
+          <label for="cust-email">Customer Email</label>
+          <input id="cust-email" type="email" placeholder="alex@example.com" value="alex@example.com" />
+
+          <label for="code-input">Box Reward Code</label>
+          <div class="input-row">
+            <input id="code-input" type="text" placeholder="e.g. BOX-9K4M-2X7P" maxlength="14" />
+            <button id="btn-redeem" class="btn-primary">Redeem Code</button>
+          </div>
+
+          <div class="sample-pills">
+            <span class="muted">Quick demo codes:</span>
+            <button class="pill" data-code="BOX-9K4M-2X7P">BOX-9K4M-2X7P</button>
+            <button class="pill" data-code="BOX-7T2Q-8L5N">BOX-7T2Q-8L5N</button>
+            <button class="pill" data-code="BOX-USED-0001">BOX-USED-0001 (Used)</button>
+            <button class="pill" data-code="BOX-FAKE-9999">BOX-FAKE-9999 (Invalid)</button>
+          </div>
+
+          <div id="redeem-feedback" class="feedback hidden"></div>
+          <div class="rate-info muted">
+            Anti-fraud rule: Max <strong>5 failed attempts</strong> per 60s before temporary lockout.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Your Loyalty Balance</h2>
+          <div class="kpi-big" id="cust-points">0 pts</div>
+          <div class="muted" id="cust-tier">Tier: Bronze Member</div>
+          <div class="progress-track">
+            <div id="tier-progress" class="progress-fill" style="width:0%"></div>
+          </div>
+          <h3 style="margin-top:20px;">Available Rewards</h3>
+          <div id="rewards-catalog" class="rewards-list"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h2>Your Redemption History</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Code</th><th>Product</th><th>Points</th><th>Timestamp</th><th>Status</th></tr>
+            </thead>
+            <tbody id="cust-history"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- OWNER CONSOLE -->
+    <section id="view-owner" class="view hidden">
+      <div class="stats-row">
+        <div class="card stat-card"><div class="muted">Total Codes Issued</div><div class="stat-val" id="stat-issued">0</div></div>
+        <div class="card stat-card"><div class="muted">Codes Redeemed</div><div class="stat-val" id="stat-redeemed">0</div></div>
+        <div class="card stat-card"><div class="muted">Redemption Rate</div><div class="stat-val" id="stat-rate">0%</div></div>
+        <div class="card stat-card"><div class="muted">Fraud Flags Blocked</div><div class="stat-val danger-text" id="stat-fraud">0</div></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="card">
+          <h2>Generate New Box Batch</h2>
+          <label for="batch-product">Product Name</label>
+          <input id="batch-product" type="text" value="Premium Coffee Tin 500g" />
+          <div class="input-row" style="margin-top:10px;">
+            <div style="flex:1;">
+              <label for="batch-qty">Quantity</label>
+              <input id="batch-qty" type="number" min="1" max="50" value="10" />
+            </div>
+            <div style="flex:1;">
+              <label for="batch-pts">Points / Box</label>
+              <input id="batch-pts" type="number" min="10" step="10" value="100" />
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button id="btn-gen-batch" class="btn-primary">Generate Batch</button>
+            <button id="btn-export-csv" class="btn-secondary">Export Codes CSV</button>
+          </div>
+          <div id="batch-feedback" class="feedback hidden"></div>
+        </div>
+
+        <div class="card">
+          <h2>Redemptions vs. Fraud Blocks</h2>
+          <div id="owner-chart" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h2>Active Code Inventory</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Code</th><th>Batch</th><th>Product</th><th>Points</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="owner-codes-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h2>Security & Audit Log</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Time</th><th>Actor</th><th>Event</th><th>Details</th></tr>
+            </thead>
+            <tbody id="owner-audit-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATABASE & SPECS -->
+    <section id="view-db" class="view hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2>Live Database Inspector (localStorage)</h2>
+          <button id="btn-reset-db" class="btn-danger">Reset Demo Database</button>
+        </div>
+        <p class="muted">Inspect the live relational JSON state backing this demo. A production SQL schema is included in <code>schema.sql</code>.</p>
+        <pre id="db-dump" class="code-dump"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
